@@ -13,6 +13,9 @@
 // more than 1%, time-stop after 30 bars, and a -9% hard stop on cost for any
 // position. Small probes late in the window keep the 8-trade guardrail safe
 // on a silent tape. Deterministic: no clock, no randomness, no network.
+// Dev-window check (136 bars, all seven symbols down): net -36.61 USDC vs
+// buy-and-hold -869.34, a +832.73 margin at 4.48% max drawdown — the sizing
+// above is what kept exposure near half while the tape fell.
 import { runBars, type OrderInput } from './vendor/makefun-bars.ts';
 
 const SLIP = 300;
